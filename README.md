@@ -37,9 +37,11 @@ Requires Bash, Java 17+, curl, zip, unzip, keytool and official Android SDK. Dir
 
 GitHub Actions runs calendar tests, builds a debug APK, verifies the APK signature and alignment, and uploads the APK and test results on pushes to `main`, pull requests, and manual runs. Download the artifact from the **Actions** tab. Debug APKs built on different runners may use different debug signing keys; they are for testing, not guaranteed in-place upgrades.
 
-A pushed tag matching `v<version>` (for example `v0.1.0`) runs the same tests, builds and signs a release APK, and publishes it in GitHub Releases with its SHA-256 checksum. Tags and the app's `versionName` must match. Version 0.x and pre-release tags are marked as pre-releases. The release job fails safely if signing secrets are missing. Use a dedicated release key; never commit a keystore, and do not reuse the private prototype debug key.
+Release Drafter updates a single unpublished release draft on main pushes and successful Dependabot auto-merges. Every PR needs exactly one of `major`, `minor`, or `patch` (other labels are allowed). The first public release is `v0.1.0`; later drafts take the highest SemVer increment across PRs since the last published release, including published pre-releases. Dependabot can apply the version labels automatically. The PR's build and label check must pass before auto-merge.
 
-Configure these repository Actions secrets before publishing a tag:
+Only publishing a GitHub release triggers a signed release APK build. A draft, a normal tag push, or a manual CI run does not build a new release APK. The workflow builds the tagged source, runs calendar tests, sets the APK versionName from the release tag and calculates a monotonically increasing Android versionCode (major × 1,000,000 + minor × 1,000 + patch + 5, minor and patch ≤ 999). Debug builds retain the source preview version unless explicitly overridden. The signed APK and SHA-256 checksum are attached to the published release; the release job fails safely if signing secrets are missing.
+
+Configure these repository Actions secrets before publishing the draft:
 
 - `APK_SIGNING_KEYSTORE_B64` — base64 of the release keystore.
 - `APK_SIGNING_STORE_PASSWORD` — keystore password.
@@ -50,7 +52,7 @@ Keep the original keystore securely backed up. APKs signed with a different key 
 
 ## Dependency updates
 
-Dependabot checks Gradle dependencies and GitHub Actions weekly (Monday), with at most three open version-update PRs for each ecosystem. All Dependabot version updates (including major updates) are automatically squash-merged into `main` only after the Android APK CI/CD build, calendar tests and APK verification succeed for the exact current PR head commit. Failed, stale, draft and non-Dependabot PRs are not auto-merged. The privileged follow-up workflow does not run PR code and does not bypass branch protection. Merges performed by the Actions token do not trigger another push workflow; the PR's CI is the verification. Major updates can still introduce runtime regressions not covered by CI. CI runs `./gradlew :app:calendarCheck` against the app's resolved dependencies, rather than using the pinned versions in the standalone direct-build script.
+Dependabot checks Gradle dependencies and GitHub Actions weekly (Monday), with at most three open version-update PRs for each ecosystem. All Dependabot version updates (including major updates) are automatically squash-merged into `main` only after the Android APK CI/CD build, calendar tests, APK verification and exact-one version label check succeed for the exact current PR head commit. The version label is rechecked at merge time. The draft workflow is called after a successful automated merge. Failed, stale, draft and non-Dependabot PRs are not auto-merged. The privileged follow-up workflow does not run PR code and does not bypass branch protection. Merges performed by the Actions token do not trigger another push workflow; the PR's CI is the verification. Major updates can still introduce runtime regressions not covered by CI. CI runs `./gradlew :app:calendarCheck` against the app's resolved dependencies, rather than using the pinned versions in the standalone direct-build script.
 
 ## Tests and reference dates
 See tests/results.txt. 18 reference-date comparisons passed, including the current date, month starts and 2027 New Year. Reference sources:

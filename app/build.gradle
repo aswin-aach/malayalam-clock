@@ -6,8 +6,8 @@ android {
         applicationId 'in.aswin.malayalamclock'
         minSdk 31
         targetSdk 35
-        versionCode 5
-        versionName '0.1.0'
+        versionCode (providers.gradleProperty('releaseVersionCode').getOrElse('5').toInteger())
+        versionName providers.gradleProperty('releaseVersionName').getOrElse('0.1.0')
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

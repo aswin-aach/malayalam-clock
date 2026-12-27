@@ -1,0 +1,47 @@
+name: Release Drafter
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: release-draft-main
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    name: Update unpublished release draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+      issues: write
+    steps:
+      - name: Ensure version labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create major --repo "$GITHUB_REPOSITORY" --color d73a4a --description "Breaking release change" --force
+          gh label create minor --repo "$GITHUB_REPOSITORY" --color 0e8a16 --description "Backward-compatible feature" --force
+          gh label create patch --repo "$GITHUB_REPOSITORY" --color 1d76db --description "Bug fix or maintenance" --force
+      - name: Determine initial release baseline
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          releases="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100")"
+          if jq -e '[.[][] | select(.draft == false and (.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")))] | length == 0' <<< "$releases" > /dev/null; then
+            echo "version=0.1.0" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: release-drafter/release-drafter@v8
+        with:
+          config-name: release-drafter.yml
+          commitish: main
+          version: ${{ steps.baseline.outputs.version }}
+          publish: false
