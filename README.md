@@ -50,7 +50,7 @@ Keep the original keystore securely backed up. APKs signed with a different key 
 
 ## Dependency updates
 
-Dependabot checks Gradle dependencies and GitHub Actions weekly (Monday), with at most three open version-update PRs for each ecosystem. Review and merge updates only after CI passes. CI runs `./gradlew :app:calendarCheck` against the app's resolved dependencies, rather than using the pinned versions in the standalone direct-build script.
+Dependabot checks Gradle dependencies and GitHub Actions weekly (Monday), with at most three open version-update PRs for each ecosystem. All Dependabot version updates (including major updates) are automatically squash-merged into `main` only after the Android APK CI/CD build, calendar tests and APK verification succeed for the exact current PR head commit. Failed, stale, draft and non-Dependabot PRs are not auto-merged. The privileged follow-up workflow does not run PR code and does not bypass branch protection. Merges performed by the Actions token do not trigger another push workflow; the PR's CI is the verification. Major updates can still introduce runtime regressions not covered by CI. CI runs `./gradlew :app:calendarCheck` against the app's resolved dependencies, rather than using the pinned versions in the standalone direct-build script.
 
 ## Tests and reference dates
 See tests/results.txt. 18 reference-date comparisons passed, including the current date, month starts and 2027 New Year. Reference sources:

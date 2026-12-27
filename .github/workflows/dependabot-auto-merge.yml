@@ -1,0 +1,73 @@
+name: Dependabot auto-merge
+
+on:
+  workflow_run:
+    workflows: ["Android APK CI/CD"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    name: Merge tested Dependabot update
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      # Never check out PR code or download/execute PR artifacts in this
+      # privileged workflow. Read only trusted GitHub API metadata.
+      - name: Verify CI and merge exact tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          run_id="$(jq -er '.workflow_run.id' "$GITHUB_EVENT_PATH")"
+          tested_sha="$(jq -er '.workflow_run.head_sha' "$GITHUB_EVENT_PATH")"
+          branch="$(jq -er '.workflow_run.head_branch' "$GITHUB_EVENT_PATH")"
+
+          # A successful workflow is not enough if its build job was skipped.
+          jobs="$(gh api "repos/$repo/actions/runs/$run_id/jobs?filter=latest&per_page=100")"
+          jq -e '
+            any(.jobs[];
+              .name == "Test and build debug APK" and
+              .conclusion == "success" and
+              (.steps as $steps |
+                all(["Calendar tests (resolved Gradle dependencies)",
+                     "Build debug APK", "Verify APK",
+                     "Upload APK and test results"][];
+                  . as $required |
+                  any($steps[]; .name == $required and .conclusion == "success")
+                ))
+            )' <<< "$jobs" > /dev/null
+
+          # Resolve the current PR by its source branch, even if the event
+          # payload has an empty pull_requests array.
+          prs="$(gh api --method GET "repos/$repo/pulls" \
+            -f state=open -f base=main -f head="${repo%%/*}:$branch")"
+          matches="$(jq -c --arg repo "$repo" --arg sha "$tested_sha" --arg branch "$branch" '
+            [.[] | select(
+              .state == "open" and .draft == false and
+              .user.login == "dependabot[bot]" and .user.type == "Bot" and
+              .base.ref == "main" and .base.repo.full_name == $repo and
+              .head.repo.full_name == $repo and .head.ref == $branch and
+              .head.sha == $sha
+            )]' <<< "$prs")"
+          if [[ "$(jq 'length' <<< "$matches")" != 1 ]]; then
+            echo "No unique eligible open Dependabot PR at the tested SHA; skipping."
+            exit 0
+          fi
+          number="$(jq -er '.[0].number' <<< "$matches")"
+
+          # GitHub rejects the merge if the head changes after verification.
+          # This does not bypass branch protection or required reviews.
+          gh pr merge "$number" --repo "$repo" --squash --match-head-commit "$tested_sha"
