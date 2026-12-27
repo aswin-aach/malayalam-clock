@@ -33,6 +33,21 @@ DEPS="$PWD/deps" KEYSTORE="$HOME/.malayalam-clock-debug.keystore" ./tools/build-
 ```
 Requires Bash, Java 17+, curl, zip, unzip, keytool and official Android SDK. Direct builder preserves the library's verified-overrides.csv and Kotlin built-in metadata. Output is direct-build/MalayalamClock-0.1.0-debug.apk.
 
+## Continuous integration and delivery
+
+GitHub Actions runs calendar tests, builds a debug APK, verifies the APK signature and alignment, and uploads the APK and test results on pushes to `main`, pull requests, and manual runs. Download the artifact from the **Actions** tab. Debug APKs built on different runners may use different debug signing keys; they are for testing, not guaranteed in-place upgrades.
+
+A pushed tag matching `v<version>` (for example `v0.1.0`) runs the same tests, builds and signs a release APK, and publishes it in GitHub Releases with its SHA-256 checksum. Tags and the app's `versionName` must match. Version 0.x and pre-release tags are marked as pre-releases. The release job fails safely if signing secrets are missing. Use a dedicated release key; never commit a keystore, and do not reuse the private prototype debug key.
+
+Configure these repository Actions secrets before publishing a tag:
+
+- `APK_SIGNING_KEYSTORE_B64` — base64 of the release keystore.
+- `APK_SIGNING_STORE_PASSWORD` — keystore password.
+- `APK_SIGNING_KEY_ALIAS` — alias of the key.
+- `APK_SIGNING_KEY_PASSWORD` — key password.
+
+Keep the original keystore securely backed up. APKs signed with a different key cannot update installed apps in place.
+
 ## Tests and reference dates
 See tests/results.txt. 18 reference-date comparisons passed, including the current date, month starts and 2027 New Year. Reference sources:
 - https://apnapanchang.com/en/malayalam-calendar/ (12 starts of ME 1202)
