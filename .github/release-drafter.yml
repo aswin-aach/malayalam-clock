@@ -2,7 +2,6 @@ name-template: 'Malayalam Clock $RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 tag-prefix: 'v'
 include-pre-releases: true
-change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
 categories:
   - title: 'Breaking changes'
     semver-increment: 'major'
