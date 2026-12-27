@@ -17,3 +17,20 @@ android {
 dependencies {
     implementation 'io.github.anjalymsajeev:kollavarsham-locale:0.2.0-alpha01'
 }
+
+// Run the existing pure-Java calendar tests with the app's resolved
+// runtime dependencies, so dependency-update PRs test the actual new versions.
+def calendarCheckClasses = layout.buildDirectory.dir('calendarCheck/classes')
+tasks.register('compileCalendarCheck', JavaCompile) {
+    source files('src/main/java/in/aswin/malayalamclock/CalendarText.java',
+                 rootProject.file('tests/CalendarTest.java'))
+    classpath = configurations.debugRuntimeClasspath
+    destinationDirectory.set(calendarCheckClasses)
+    options.encoding = 'UTF-8'
+    options.release.set(17)
+}
+tasks.register('calendarCheck', JavaExec) {
+    dependsOn 'compileCalendarCheck'
+    classpath = files(calendarCheckClasses) + configurations.debugRuntimeClasspath
+    mainClass = 'CalendarTest'
+}

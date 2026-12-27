@@ -48,6 +48,10 @@ Configure these repository Actions secrets before publishing a tag:
 
 Keep the original keystore securely backed up. APKs signed with a different key cannot update installed apps in place.
 
+## Dependency updates
+
+Dependabot checks Gradle dependencies and GitHub Actions weekly (Monday), with at most three open version-update PRs for each ecosystem. Review and merge updates only after CI passes. CI runs `./gradlew :app:calendarCheck` against the app's resolved dependencies, rather than using the pinned versions in the standalone direct-build script.
+
 ## Tests and reference dates
 See tests/results.txt. 18 reference-date comparisons passed, including the current date, month starts and 2027 New Year. Reference sources:
 - https://apnapanchang.com/en/malayalam-calendar/ (12 starts of ME 1202)

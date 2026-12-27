@@ -54,10 +54,8 @@ jobs:
           fi
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3
-      - name: Calendar tests
-        run: |
-          ./tools/fetch-deps.sh "$RUNNER_TEMP/calendar-deps"
-          DEPS="$RUNNER_TEMP/calendar-deps" ./tools/test-calendar.sh | tee calendar-test-results.txt
+      - name: Calendar tests (resolved Gradle dependencies)
+        run: ./gradlew --no-daemon :app:calendarCheck | tee calendar-test-results.txt
       - name: Build debug APK
         run: ./gradlew --no-daemon :app:assembleDebug
       - name: Verify APK
