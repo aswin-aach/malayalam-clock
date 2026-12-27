@@ -1,0 +1,8 @@
+A home-screen clock widget that shows the Gregorian date in Malayalam, a 24-hour time display including seconds, and the Malayalam (Kollavarsham) year, month and day.
+
+• No internet connection, ads, accounts or analytics.
+• Rounded, slightly translucent black background.
+• No app launcher icon.
+• Long-press the home screen and select Widgets → Malayalam Clock to add it.
+
+The Malayalam calendar is calculated using the open-source Kollavarsham Kotlin SDK. The date can refresh a little later than midnight due to Android background scheduling. Requires Android 12 or later.

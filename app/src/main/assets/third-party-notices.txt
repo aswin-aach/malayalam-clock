@@ -1,0 +1,8 @@
+Kollavarsham Kotlin SDK (core, locale, astronomy), version 0.2.0-alpha01
+Copyright and attribution: Anjaly M Sajeev and contributors
+https://github.com/anjalymsajeev/malayalam-calendar-kotlin
+Licensed under Apache-2.0.
+Kotlin standard library 2.0.21, JetBrains and contributors
+https://github.com/JetBrains/kotlin
+Licensed under Apache-2.0.
+See Apache-2.0.txt.

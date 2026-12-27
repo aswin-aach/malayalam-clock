@@ -1,0 +1,1 @@
+A simple offline clock widget with the Malayalam calendar.

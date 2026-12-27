@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="vertical" android:gravity="center"
+    android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp">
+    <TextView android:id="@+id/gregorian" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="@string/gregorian_placeholder" android:textColor="#FFFFFF"
+        android:fontFamily="sans-serif" android:textSize="23sp" android:includeFontPadding="false" android:maxLines="1"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="23sp" android:autoSizeStepGranularity="1sp"/>
+    <TextClock android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:format12Hour="HH:mm:ss" android:format24Hour="HH:mm:ss"
+        android:fontFamily="monospace" android:textSize="52sp" android:textColor="#FFFFFF" android:includeFontPadding="false"
+        android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="23sp"
+        android:autoSizeMaxTextSize="52sp" android:autoSizeStepGranularity="1sp"/>
+    <TextView android:id="@+id/kollam" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="@string/kollam_placeholder" android:textColor="#BDBDBD"
+        android:fontFamily="sans-serif" android:textSize="14sp" android:includeFontPadding="false" android:maxLines="1"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="14sp" android:autoSizeStepGranularity="1sp"/>
+</LinearLayout>
