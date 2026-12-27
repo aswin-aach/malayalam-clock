@@ -25,6 +25,6 @@ cp "$OUT/base.apk" "$OUT/unsigned.apk"
 if [ ! -f "$KEYSTORE" ]; then
     keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android -alias androiddebugkey -dname 'CN=Android Debug,O=Android,C=US' -keyalg RSA -keysize 2048 -validity 10000
 fi
-"$BUILD_TOOLS/apksigner" sign --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android --out "$OUT/MalayalamClock-1.2-debug.apk" "$OUT/aligned.apk"
-"$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$OUT/MalayalamClock-1.2-debug.apk"
-"$BUILD_TOOLS/zipalign" -c -p 4 "$OUT/MalayalamClock-1.2-debug.apk"
+"$BUILD_TOOLS/apksigner" sign --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android --out "$OUT/MalayalamClock-0.1.0-debug.apk" "$OUT/aligned.apk"
+"$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$OUT/MalayalamClock-0.1.0-debug.apk"
+"$BUILD_TOOLS/zipalign" -c -p 4 "$OUT/MalayalamClock-0.1.0-debug.apk"

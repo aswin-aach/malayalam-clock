@@ -6,11 +6,11 @@ No INTERNET permission, no background service, no account, no analytics.
 ## Install
 Build a debug APK and install it, or install a signed APK from a trusted distribution channel. If Android requests permission to install apps from the downloading app, enable that permission only for this installation source, then disable it afterward if desired. Long-press the home screen → Widgets → മലയാളം Clock → Add. This version has no launcher activity; an existing widget should be retained on upgrade. To uninstall, use Settings → Apps → മലയാളം Clock. The app icon still exists for Android Settings and widget-picker identification. The launcher chooses actual cell dimensions; the preferred size is 4×2. Remove your old clock widget if desired.
 
-## Version 1.2
-Widget-only release: removed launcher activity and its UI, preserving the package, signing identity, widget receiver, layout, permissions, and calendar code. Version code 3. App drawer disappearance and widget retention on upgrade must be verified on the real Samsung phone.
+## Version 0.1.0 — preview
 
-## Version 1.1
-Clock maximum text 52sp (+30%), Gregorian date 23sp (+15%), Kollavarsham 14sp unchanged. Background black at 87% opacity. Version code 2, same package and debug signing key as 1.0.
+First public pre-release. Features reflect the private prototypes: widget-only design, live seconds, Gregorian and Kollavarsham dates, enlarged typography and translucent background. This is an early test version, not a production-ready release.
+
+The Android version code is 5 to remain higher than the previous test builds (codes 1–4). The user-facing version is 0.1.0. Android requires matching signing keys for an in-place upgrade.
 
 ## Implementation
 - Java/XML RemoteViews; slightly translucent black rounded card, centered Gregorian date (Malayalam month and weekday names), live 24-hour HH:mm:ss TextClock, smaller Malayalam year/month/day.
@@ -31,7 +31,7 @@ ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar" \
 BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0" \
 DEPS="$PWD/deps" KEYSTORE="$HOME/.malayalam-clock-debug.keystore" ./tools/build-direct.sh
 ```
-Requires Bash, Java 17+, curl, zip, unzip, keytool and official Android SDK. Direct builder preserves the library's verified-overrides.csv and Kotlin built-in metadata. Output is direct-build/MalayalamClock-1.2-debug.apk.
+Requires Bash, Java 17+, curl, zip, unzip, keytool and official Android SDK. Direct builder preserves the library's verified-overrides.csv and Kotlin built-in metadata. Output is direct-build/MalayalamClock-0.1.0-debug.apk.
 
 ## Tests and reference dates
 See tests/results.txt. 18 reference-date comparisons passed, including the current date, month starts and 2027 New Year. Reference sources:

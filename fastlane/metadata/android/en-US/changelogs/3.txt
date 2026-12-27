@@ -1,1 +1,0 @@
-Widget-only version with enlarged clock, date, and a translucent background.

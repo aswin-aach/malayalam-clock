@@ -1,0 +1,1 @@
+First public preview (0.1.0): a widget-only clock with Gregorian and Kollavarsham dates.
