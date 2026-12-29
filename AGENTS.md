@@ -37,7 +37,7 @@ Instructions for AI coding agents working throughout this repository. Read this 
 | `tools/` | Standalone build/test helpers and release version calculation |
 | `.github/workflows/`, `.github/release-drafter.yml`, `.github/dependabot.yml` | CI, semantic release drafts and dependency updates |
 | `fastlane/metadata/android/en-US/` | App distribution metadata |
-| `README.md` | Installation, reference dates and implementation notes |
+| `README.md` | Installation, features and basic build instructions |
 
 ## Build and verification
 
@@ -49,7 +49,7 @@ Use JDK 17, the checked-in Gradle wrapper, and Android SDK/Build Tools as specif
 ```
 
 - The calendar check uses the app's resolved runtime dependencies. Run it for calendar and dependency changes, including new tests for Malayalam year/month boundaries, leap days, time zones and midnight rollover when relevant.
-- For date accuracy, compare selected date fixtures with independent calendar sources documented in README. Round-trip and consecutive-day checks are not independent evidence of calendar accuracy. Record the source, date, expected and actual results for new fixtures.
+- For date accuracy, compare selected date fixtures with independent calendar sources documented in [docs/maintainer.md](docs/maintainer.md). Round-trip and consecutive-day checks are not independent evidence of calendar accuracy. Record the source, date, expected and actual results for new fixtures.
 - Build output: `app/build/outputs/apk/debug/app-debug.apk`. CI verifies signature and alignment and uploads a test artifact. Do not commit generated artifacts.
 - For release version changes, test `bash tools/release-version.sh v0.1.0` and relevant boundary/invalid inputs. For workflow edits, validate YAML and shell commands and inspect the actual Actions run.
 - Test widget changes on a real device or emulator if available: 4×2 layout, Malayalam typography/alignment, seconds, lock/unlock, midnight, reboot and time-zone changes. Report battery behavior only if measured. If unavailable, distinguish JVM tests/build validation from device tests.
@@ -61,7 +61,7 @@ Use JDK 17, the checked-in Gradle wrapper, and Android SDK/Build Tools as specif
 - `.github/workflows/dependabot-auto-merge.yml`: verifies successful PR CI and exact current Dependabot head SHA, then checks the single version label before squash merge. Keep this privileged workflow metadata-only; never check out or execute untrusted PR code or artifacts.
 - `.github/workflows/release-drafter.yml` and `.github/release-drafter.yml`: draft release notes and resolve version from PR labels; draft publication remains a maintainer action. Do not change the draft to published automatically.
 - Source defaults are preview version 0.1.0 / versionCode 5. Release builds derive `versionName` and `versionCode` from the published tag using `tools/release-version.sh` and Gradle properties. Do not bump these on each PR.
-- Never commit or expose private keys, keystores, credentials or signing secrets. Release signing uses the repository's existing secret names documented in README. A signed release must use the same key for compatible upgrades; CI debug signing is not a production upgrade guarantee.
+- Never commit or expose private keys, keystores, credentials or signing secrets. Release signing uses the repository's existing secret names documented in [docs/maintainer.md](docs/maintainer.md). A signed release must use the same key for compatible upgrades; CI debug signing is not a production upgrade guarantee.
 
 ## Documentation and reporting
 
