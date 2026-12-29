@@ -37,7 +37,7 @@ Use JDK 17, the committed Gradle wrapper, Android SDK platform 35 and Build Tool
 
 CI also verifies the debug APK signature and alignment and uploads the debug APK and test results. A successful build is not proof of Android device behavior. For widget changes, test on a real device or emulator where possible, and report what remains unverified (particularly midnight refresh, reboot, time-zone changes, launcher placement and seconds resuming after lock).
 
-See [README.md](README.md) for installation, standalone build alternatives and the calendar reference sources, and [AGENTS.md](AGENTS.md) for repository-specific guidance.
+See [README.md](README.md) for installation, [maintainer notes](docs/maintainer.md) for standalone builds, release configuration and calendar reference sources, and [AGENTS.md](AGENTS.md) for repository-specific guidance.
 
 ## Privacy, signing and license
 
