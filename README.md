@@ -25,7 +25,7 @@ This is a widget-only app with no launcher activity. Updates require matching AP
 
 ## Build and test
 
-Requires JDK 17 and Android SDK 35 (Build Tools 35.0.0).
+Requires [JDK 17](https://adoptium.net/en-GB/temurin/releases?version=17) and [Android SDK 35](https://developer.android.com/tools) (Build Tools 35.0.0). Use the included [Gradle](https://gradle.org/) wrapper.
 
 ```sh
 ./gradlew :app:calendarCheck :app:assembleDebug
@@ -33,7 +33,7 @@ Requires JDK 17 and Android SDK 35 (Build Tools 35.0.0).
 
 Debug APK: `app/build/outputs/apk/debug/app-debug.apk`.
 
-Built with native Java/XML, Android TextClock and the Kollavarsham Kotlin SDK. Dates follow the device's local civil date; astronomical calendar boundaries use the Thiruvananthapuram reference.
+Built with native Java/XML, [Android TextClock](https://developer.android.com/reference/android/widget/TextClock) and the [Kollavarsham Kotlin SDK](https://github.com/anjalymsajeev/malayalam-calendar-kotlin). Dates follow the device's local civil date; astronomical calendar boundaries use the Thiruvananthapuram reference.
 
 ## Status
 
