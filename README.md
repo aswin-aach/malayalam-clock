@@ -3,6 +3,12 @@
 Offline native Android home-screen widget designed for Samsung Galaxy S25, minimum Android 12 (API 31).
 No INTERNET permission, no background service, no account, no analytics.
 
+## Screenshot
+
+![Malayalam Clock 4×2 widget with Gregorian date in Malayalam, 24-hour time with seconds, and Kollavarsham date](docs/screenshots/widget-preview.png)
+
+*Actual Galaxy S25 home-screen widget, captured on 27 December 2026 and cropped to show the widget only.*
+
 ## Install
 Build a debug APK and install it, or install a signed APK from a trusted distribution channel. If Android requests permission to install apps from the downloading app, enable that permission only for this installation source, then disable it afterward if desired. Long-press the home screen → Widgets → മലയാളം Clock → Add. This version has no launcher activity; an existing widget should be retained on upgrade. To uninstall, use Settings → Apps → മലയാളം Clock. The app icon still exists for Android Settings and widget-picker identification. The launcher chooses actual cell dimensions; the preferred size is 4×2. Remove your old clock widget if desired.
 
