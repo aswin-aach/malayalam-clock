@@ -9,7 +9,7 @@ Instructions for AI coding agents working throughout this repository. Read this 
 - Create a separate branch from current `main`, named with the issue number (for example `fix/42-midnight-refresh`). Commit only related changes on that branch.
 - Open a PR to `main` referencing the actual issue with `Closes #42`, a concise summary, testing evidence and known limitations. Every PR needs exactly one of `major`, `minor`, `patch`; documentation and compatible maintenance generally use `patch`.
 - Verify **Require exactly one version label** and **Test and build debug APK** succeed on the current PR head. Do not treat skipped, stale, cancelled or failed checks as success; fix issues on the PR branch.
-- Leave ordinary PRs for maintainer review unless explicitly authorized to merge. Only eligible Dependabot PRs use the existing auto-merge workflow; do not broaden it or bypass its checks.
+- Leave ordinary PRs for maintainer review unless explicitly authorized to merge. Only eligible Dependabot PRs use the existing auto-merge workflow; workflow edits require manual review and merge. Do not broaden it or bypass its checks.
 - Report issue/PR links and the actual CI status. If GitHub access or required tooling is missing, say so and do not claim work was pushed, merged or tested.
 - Do not publish a release, change signing configuration, or create/delete release tags without explicit maintainer authorization.
 
@@ -58,10 +58,10 @@ Use JDK 17, the checked-in Gradle wrapper, and Android SDK/Build Tools as specif
 ## CI/CD and releases
 
 - `.github/workflows/android-apk.yml`: PR label check, calendar tests, debug build and APK verification. The signed release job runs only on `release: published`, not on a draft or tag push.
-- `.github/workflows/dependabot-auto-merge.yml`: verifies successful PR CI and exact current Dependabot head SHA, then checks the single version label before squash merge. Keep this privileged workflow metadata-only; never check out or execute untrusted PR code or artifacts.
+- `.github/workflows/dependabot-auto-merge.yml`: verifies successful PR CI and exact current Dependabot head SHA, then checks the single version label and excludes workflow edits before squash merge. Keep this privileged workflow metadata-only; never check out or execute untrusted PR code or artifacts.
 - `.github/workflows/release-drafter.yml` and `.github/release-drafter.yml`: draft release notes and resolve version from PR labels; draft publication remains a maintainer action. Do not change the draft to published automatically.
 - Source defaults are preview version 0.1.0 / versionCode 5. Release builds derive `versionName` and `versionCode` from the published tag using `tools/release-version.sh` and Gradle properties. Do not bump these on each PR.
-- Never commit or expose private keys, keystores, credentials or signing secrets. Release signing uses the repository's existing secret names documented in [docs/maintainer.md](docs/maintainer.md). A signed release must use the same key for compatible upgrades; CI debug signing is not a production upgrade guarantee.
+- Never commit or expose private keys, keystores, credentials or signing secrets. Release signing uses the protected `release` environment and existing secret names documented in [docs/maintainer.md](docs/maintainer.md). A signed release must use the same key for compatible upgrades; CI debug signing is not a production upgrade guarantee.
 
 ## Documentation and reporting
 
