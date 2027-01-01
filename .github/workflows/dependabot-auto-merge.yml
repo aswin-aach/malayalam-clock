@@ -79,7 +79,7 @@ jobs:
 
           # Workflow changes can grant access to release credentials or alter
           # the signing process. Require maintainer review even if CI passes.
-          changed_paths="$(gh api --paginate "repos/$repo/pulls/$number/files?per_page=100" --jq '.[].filename')"
+          changed_paths="$(gh api --paginate "repos/$repo/pulls/$number/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')"
           if grep -q '^\.github/workflows/' <<< "$changed_paths"; then
             echo "Dependabot changes GitHub Actions workflows; manual review and merge required."
             exit 0
