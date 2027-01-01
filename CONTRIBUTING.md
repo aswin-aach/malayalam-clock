@@ -12,7 +12,7 @@ All human- and agent-authored changes, including documentation, configuration an
 4. Open a PR targeting `main`. Include a summary, test results, verification limitations and `Closes #42` (use the actual issue number).
 5. Apply exactly one of the release labels below. Other labels (for example, `documentation` or `dependencies`) are allowed.
 6. Wait for the required CI checks to pass for the current PR head: **Require exactly one version label** and **Test and build debug APK**. Resolve failures before merge.
-7. Request maintainer review for ordinary PRs; do not self-merge without the maintainer's authorization. Prefer squash merging. Existing Dependabot automation is limited to eligible Dependabot PRs with successful CI and exactly one version label.
+7. Request maintainer review for ordinary PRs; do not self-merge without the maintainer's authorization. Prefer squash merging. Existing Dependabot automation is limited to eligible Dependabot PRs with successful CI and exactly one version label; workflow changes require manual review and merge.
 
 ## Release labels
 
@@ -41,4 +41,4 @@ See [README.md](README.md) for installation, [maintainer notes](docs/maintainer.
 
 ## Privacy, signing and license
 
-Keep the widget offline and minimal. Do not add analytics, network permissions, account requirements or background services without a specifically approved issue. Never commit keystores, credentials, API tokens, signing secrets or generated build artifacts. Use the existing GitHub Actions signing secret names; do not publish or expose their values. Retain the Apache-2.0 license and required third-party notices.
+Keep the widget offline and minimal. Do not add analytics, network permissions, account requirements or background services without a specifically approved issue. Never commit keystores, credentials, API tokens, signing secrets or generated build artifacts. Use the protected `release` environment and existing GitHub Actions signing secret names; do not publish or expose their values. Retain the Apache-2.0 license and required third-party notices.
