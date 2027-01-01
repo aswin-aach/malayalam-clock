@@ -40,7 +40,7 @@ Built with native Java/XML, [Android TextClock](https://developer.android.com/re
 
 ## Status
 
-Early preview (0.1.0). Layout and live seconds were verified on a Galaxy S25. Alarm-page launch, midnight refresh, reboot, time-zone changes and battery behavior still need extended device testing. See [calendar test results](tests/results.txt) and [alarm widget test checklist](tests/alarm-widget-manual.md).
+Early preview (0.1.0). Layout, live seconds and opening the alarm page by tapping were verified on a Galaxy S25. Alarm launch on other devices, midnight refresh, reboot, time-zone changes and battery behavior still need extended device testing. See [calendar test results](tests/results.txt) and [alarm widget test checklist](tests/alarm-widget-manual.md).
 
 ## Contribute
 
