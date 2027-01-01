@@ -8,18 +8,20 @@ Release Drafter updates a single unpublished release draft on main pushes and su
 
 Only publishing a GitHub release triggers a signed release APK build. A draft, a normal tag push, or a manual CI run does not build a new release APK. The workflow builds the tagged source, runs calendar tests, sets the APK versionName from the release tag and calculates a monotonically increasing Android versionCode (major × 1,000,000 + minor × 1,000 + patch + 5, minor and patch ≤ 999). Debug builds retain the source preview version unless explicitly overridden. The signed APK and SHA-256 checksum are attached to the published release; the release job fails safely if signing secrets are missing.
 
-Configure these repository Actions secrets before publishing the draft:
+Before publishing, create a GitHub Actions environment named `release` (Settings → Environments). Restrict it to release tags matching `v*` (no branches). Configure a trusted required reviewer and disallow administrator bypass; if the maintainer is also the publisher, allow self-review. Review the originating tag, workflow and build dependencies before approving a signing job. Keep these secrets exclusively in that environment, not in repository or Dependabot secrets:
 
 - `APK_SIGNING_KEYSTORE_B64` — base64 of the release keystore.
 - `APK_SIGNING_STORE_PASSWORD` — keystore password.
 - `APK_SIGNING_KEY_ALIAS` — alias of the key.
 - `APK_SIGNING_KEY_PASSWORD` — key password.
 
-Keep the original keystore securely backed up. APKs signed with a different key cannot update installed apps in place.
+Generate a dedicated PKCS12 release keystore on a trusted local device (never reuse the CI debug key). Store the encrypted keystore and its password in a password manager or secure offline backup; verify that the backup can be restored and that its certificate fingerprint matches. Base64 is not encryption. Never paste secret values into chat, commits, issue/PR comments, logs or release notes. GitHub secrets cannot be read back as a backup. APKs signed with a different key generally cannot update installed apps in place.
+
+The signing job is gated by the `release` environment, but a malicious workflow or build dependency can still compromise it. Review dependencies and pinned action revisions before approving each release; CI success does not guarantee security.
 
 ## Dependency updates
 
-Dependabot checks Gradle dependencies and GitHub Actions weekly (Monday), with at most three open version-update PRs for each ecosystem. All Dependabot version updates (including major updates) are automatically squash-merged into `main` only after the Android APK CI/CD build, calendar tests, APK verification and exact-one version label check succeed for the exact current PR head commit. The version label is rechecked at merge time. The draft workflow is called after a successful automated merge. Failed, stale, draft and non-Dependabot PRs are not auto-merged. The privileged follow-up workflow does not run PR code and does not bypass branch protection. Merges performed by the Actions token do not trigger another push workflow; the PR's CI is the verification. Major updates can still introduce runtime regressions not covered by CI. CI runs `./gradlew :app:calendarCheck` against the app's resolved dependencies, rather than using the pinned versions in the standalone direct-build script.
+Dependabot checks Gradle dependencies and GitHub Actions weekly (Monday), with at most three open version-update PRs for each ecosystem. Dependabot version updates (including major updates) that do not change GitHub Actions workflow files are automatically squash-merged into `main` only after the Android APK CI/CD build, calendar tests, APK verification and exact-one version label check succeed for the exact current PR head commit. Workflow changes require manual review and merge even if CI passes. The version label is rechecked at merge time. The draft workflow is called after a successful automated merge. Failed, stale, draft and non-Dependabot PRs are not auto-merged. The privileged follow-up workflow does not run PR code and does not bypass branch protection. Merges performed by the Actions token do not trigger another push workflow; the PR's CI is the verification. Major updates can still introduce runtime regressions not covered by CI. CI runs `./gradlew :app:calendarCheck` against the app's resolved dependencies, rather than using the pinned versions in the standalone direct-build script.
 
 ## Standalone build fallback
 
