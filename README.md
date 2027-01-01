@@ -24,6 +24,8 @@ A free, open-source Android home-screen widget displaying the time, Gregorian da
 
 This is a widget-only app with no launcher activity. Updates require matching APK signing keys.
 
+The [normal SET_ALARM permission](https://developer.android.com/reference/android/Manifest.permission#SET_ALARM) supports clock apps that require it to display alarms; the widget never creates or changes alarms.
+
 ## Build and test
 
 Requires [JDK 17](https://adoptium.net/en-GB/temurin/releases?version=17) and [Android SDK 35](https://developer.android.com/tools) (Build Tools 35.0.0). Use the included [Gradle](https://gradle.org/) wrapper.
