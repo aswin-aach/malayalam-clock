@@ -70,7 +70,7 @@ jobs:
             "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0"
           fi
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
       - name: Calendar tests (resolved Gradle dependencies)
         run: ./gradlew --no-daemon :app:calendarCheck | tee calendar-test-results.txt
       - name: Build debug APK
@@ -130,7 +130,7 @@ jobs:
             "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0"
           fi
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
       - name: Resolve Android version from published tag
         run: bash tools/release-version.sh "$GITHUB_REF_NAME" >> "$GITHUB_ENV"
       - name: Calendar tests for release
