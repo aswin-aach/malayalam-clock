@@ -11,6 +11,7 @@ A free, open-source Android home-screen widget displaying the time, Gregorian da
 - Live 24-hour clock with seconds (`HH:mm:ss`).
 - Gregorian weekday, day and month in Malayalam.
 - Kollavarsham year, month and day.
+- Tap the widget to open the device's alarm page when a compatible clock app is installed.
 - Rounded, subtly translucent dark background; preferred size 4×2.
 - Fully offline: no internet permission, ads, accounts, analytics or background service.
 - Android 12 or later.
@@ -22,6 +23,8 @@ A free, open-source Android home-screen widget displaying the time, Gregorian da
 3. Find **മലയാളം Clock** and add it.
 
 This is a widget-only app with no launcher activity. Updates require matching APK signing keys.
+
+The [normal SET_ALARM permission](https://developer.android.com/reference/android/Manifest.permission#SET_ALARM) supports clock apps that require it to display alarms; the widget never creates or changes alarms.
 
 ## Build and test
 
@@ -37,7 +40,7 @@ Built with native Java/XML, [Android TextClock](https://developer.android.com/re
 
 ## Status
 
-Early preview (0.1.0). Layout and live seconds were verified on a Galaxy S25. Midnight refresh, reboot, time-zone changes and battery behavior still need extended device testing. See [calendar test results](tests/results.txt).
+Early preview (0.1.0). Layout, live seconds and opening the alarm page by tapping were verified on a Galaxy S25. Alarm launch on other devices, midnight refresh, reboot, time-zone changes and battery behavior still need extended device testing. See [calendar test results](tests/results.txt) and [alarm widget test checklist](tests/alarm-widget-manual.md).
 
 ## Contribute
 
